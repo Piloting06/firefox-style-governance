@@ -1,0 +1,12 @@
+{
+  "check": {
+    "skipPaths": [
+      "prototype/**",
+      "node_modules/**",
+      "**/node_modules/**",
+      "vendor/**",
+      "third_party/**",
+      "skill/templates/**"
+    ]
+  }
+}

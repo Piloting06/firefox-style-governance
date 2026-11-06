@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "alwaysRead": ["AGENTS.md"],
+  "check": {
+    "rootAgentsMaxLines": 60,
+    "moduleAgentsMaxLines": 80,
+    "adrDir": "docs/adr",
+    "legacyAdrs": [],
+    "skipPaths": ["prototype/**", "node_modules/**", "**/node_modules/**", "vendor/**", "third_party/**"],
+    "localArtifactPatterns": ["(?:^|/)(?:\\.?artifacts|test-results|playwright-report|coverage)(?:/|$)"],
+    "toolEntryFiles": ["CLAUDE.md", "GEMINI.md"],
+    "forbidLineReferences": true
+  },
+  "rules": [
+    {
+      "id": "documentation",
+      "paths": ["*.md", "**/*.md", "docs/**", "scripts/docs/**"],
+      "documents": ["docs/AGENTS.md"],
+      "checks": ["node scripts/docs/check.mjs", "git diff --check"]
+    },
+    {
+      "id": "example-module",
+      "codeOnly": true,
+      "paths": ["src/**"],
+      "excludePaths": ["src/**/*.snap"],
+      "documents": [],
+      "checks": ["<该模块的定向测试命令>"],
+      "adr": "若改变跨模块契约、持久化模型或安全基线，评估是否新增 ADR。"
+    }
+  ]
+}

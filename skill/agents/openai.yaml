@@ -1,0 +1,3 @@
+interface:
+  display_name: "Firefox-style Governance"
+  short_description: "Scoped AGENTS maps, pointer docs, append-only ADRs and honest delivery facts"
