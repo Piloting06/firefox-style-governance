@@ -1,10 +1,18 @@
 # firefox-style-governance
 
-Firefox 式「结构优于提示词」项目治理规范。私人仓库，规范的唯一源。
+简体中文 | [English](README.en.md)
+
+**Firefox 式「结构优于提示词」AI 工程治理规范与零依赖体检工具。**
+
+<sub>A zero-dependency, structure-over-prompts governance toolkit and Agent Skill inspired by Firefox's repository conventions.</sub>
+
+[![CI](https://github.com/Piloting06/firefox-style-governance/actions/workflows/ci.yml/badge.svg)](https://github.com/Piloting06/firefox-style-governance/actions/workflows/ci.yml)
+![Node](https://img.shields.io/badge/node-18%2B%20zero--deps-0f172a?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-0f172a?style=flat-square)
 
 > 别写提示词，去建它该住的地方。（Don't write prompts. Build the place they belong.）
 
-方法源自 Firefox 仓库的 Agent 配置实践（约 73 行的根 `AGENTS.md`、模块级短地图、懒加载 Skill、按 diff 触发的评审指南），落地时补上了 ADR 生命周期与交付事实分层。原理与出处见 [skill/references/principles.md](skill/references/principles.md)。
+方法源自 Firefox 仓库的 Agent 配置实践（短小的根 `AGENTS.md`、模块级短地图、懒加载 Skill、按 diff 触发的评审指南），落地时补上了追加式 ADR 生命周期与交付事实分层。原理与出处见 [skill/references/principles.md](skill/references/principles.md)。
 
 它解决三类反复出现的问题：
 
@@ -14,12 +22,13 @@ Firefox 式「结构优于提示词」项目治理规范。私人仓库，规范
 
 ## 三种用法
 
-### 场景一：安装为 Agent Skill（ZCode / Claude Code）
+### 场景一：安装为 Agent Skill（Claude Code / Codex / ZCode / Cursor 等）
 
 ```sh
-git clone <本仓库> && cd firefox-style-governance
-cp -R skill ~/.zcode/skills/firefox-style-governance   # 拷贝即安装，不依赖仓库其余部分
-node ~/.zcode/skills/firefox-style-governance/scripts/selftest.mjs   # 自检，需 Node 18+，零第三方依赖
+git clone https://github.com/Piloting06/firefox-style-governance.git
+cd firefox-style-governance
+cp -R skill ~/.claude/skills/firefox-style-governance   # 拷贝即安装，不依赖仓库其余部分
+node ~/.claude/skills/firefox-style-governance/scripts/selftest.mjs   # 自检，需 Node 18+，零第三方依赖
 ```
 
 安装后按需触发：改造仓库规范、判断一条规则该放哪、写/改 ADR、更新状态页、写 PR 说明时读 `SKILL.md` 与对应 reference。
@@ -72,6 +81,6 @@ node skill/scripts/check.mjs  --root <目标仓库> --base origin/main      # �
 
 ## 维护约定
 
-- `skill/references/charter.md` 是全局基本要求的唯一原文；改动须由用户逐字提供后整体替换，各处记忆摘要随之同步核心红线。
-- 本仓库为私人仓库，不得转公开。
-- 行数、自检结果、安装状态等运行事实只在 `docs/status.md` 维护，本页不复制数字。
+- `skill/references/charter.md` 是全局基本要求的唯一原文；改动须经明确审核后整体替换。
+- 本仓库采用 [MIT License](LICENSE) 开源；凭据、密钥、私人路径或未公开业务数据严禁进入提交。
+- 行数、自检结果、发布状态等运行事实只在 [docs/status.md](docs/status.md) 维护，本页不复制数字。
